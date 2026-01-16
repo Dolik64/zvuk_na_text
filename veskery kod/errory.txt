@@ -1,0 +1,26 @@
+model.bin: 100%|███████████████████████████████████████████████████| 1.53G/1.53G [06:44<00:00, 3.78MB/s]
+Traceback (most recent call last):
+  File "/Users/jirka/Documents/zvuk na text/convert22.py", line 150, in <module>
+    main()
+  File "/Users/jirka/Documents/zvuk na text/convert22.py", line 137, in main
+    model = WhisperModel(MODEL_SIZE, device=DEVICE, compute_type=COMPUTE_TYPE)
+  File "/Users/jirka/Library/Python/3.10/lib/python/site-packages/faster_whisper/transcribe.py", line 663, in __init__
+    self.model = ctranslate2.models.Whisper(
+ValueError: Requested int8_float16 compute type, but the target device or backend do not support efficient int8_float16 computation.
+jirka@MacBook-Pro-77 zvuk na text % 
+
+model = WhisperModel(MODEL_SIZE, device="metal", compute_type="float16")
+
+
+
+
+[14:28:11] Nahrávám model 'medium' (device=auto, compute_type=float16)…                 convert22.py:136
+Traceback (most recent call last):
+  File "/Users/jirka/Documents/zvuk na text/convert22.py", line 150, in <module>
+    main()
+  File "/Users/jirka/Documents/zvuk na text/convert22.py", line 137, in main
+    model = WhisperModel(MODEL_SIZE, device=DEVICE, compute_type=COMPUTE_TYPE)
+  File "/Users/jirka/Library/Python/3.10/lib/python/site-packages/faster_whisper/transcribe.py", line 663, in __init__
+    self.model = ctranslate2.models.Whisper(
+ValueError: Requested float16 compute type, but the target device or backend do not support efficient float16 computation.
+jirka@MacBook-Pro-77 zvuk na text % 

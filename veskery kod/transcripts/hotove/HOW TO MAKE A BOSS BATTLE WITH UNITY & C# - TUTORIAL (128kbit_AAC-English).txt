@@ -1,0 +1,252 @@
+Welcome back to Blackthorn Prod, I'm Noah and in this video we will create a boss battle.
+Now, all games are different in some ways, and as a result, all bosses will be specific to each game.
+But despite their differences, many bosses do follow a similar structure.
+They'll play an intro animation as soon as the player sets eyes on them,
+and from there they'll throw the player challenges he'll need to overcome.
+In an action game, for example, this will be various attack patterns the player will have to dodge.
+And then, once the boss is midway through being defeated, there's usually a stage two,
+resulting in the boss character changing appearance to look more dangerous, enraged or cunning,
+and you'll also change attack patterns or do the same ones only faster,
+as can be the case in an action game.
+And so in this video we will bring our very own boss character to life,
+with an intro animation, random attack patterns, two stages of difficulty, a death state,
+as well as a health bar.
+Now I'll be making an action-oriented boss, but again,
+a lot of what will be shown here can be applied to any game's boss character.
+So I currently have a simple project set up with a player character that can move left and
+right and handle a weapon that shoots projectiles.
+These projectiles will deal the boss character some damage and spawn some particle effects.
+It would be great if we could see how much health the boss still has left,
+so let's make a health bar.
+Doing so is very easy.
+Simply head over to UI and create a slider.
+Remember to set the canvas scale mode to scale with screen size,
+and type out your game's current dimensions so that the UI
+will fit nicely with multiple screen resolutions.
+Okay, I'll start by deleting the handle slide area,
+which is mostly only used if you're using the slider for an option setting,
+like the game's music volume for example, which isn't the case here.
+Now this slider looks a little ugly.
+I'll change the background graphic to this round-edged rectangle I made in Photoshop,
+and then simply change the size of the bar so it's thicker.
+Now you'll see that I can select this slider,
+head over to value, and move this handle around,
+and my health bar will fill up or empty itself.
+I'll make sure to change the health bar's fill
+to some red color instead of that boring white.
+Now all we need to do is change via code this value
+so it matches the value of our boss character's health.
+So I'll head over into my boss character's script
+and add the usingUnityEngine.UI namespace,
+which I remind you is necessary to tweak anything UI-related via code.
+Now I can make a public variable of type slider called health bar,
+and simply set its value equal to the boss's health value.
+And there we go!
+Now my boss character starts with 50 health,
+so I'll make sure that the slider's max value is 50.
+I'll then drag and drop it inside of that empty slot in the inspector and hit play.
+And you'll see that by shooting at the boss,
+the health bar will bit by bit empty itself with juice.
+You can of course add a cool little boss icon image here
+to make the bar look cooler,
+as well as a little drop shadow component to the health bar's background.
+Awesome! Our boss's health bar is complete.
+And of course you could also make a similar health bar for the player if you want.
+Now my boss character has various animations.
+There's an intro animation.
+I'll want him to play this as soon as the game starts.
+And then for his stage one, he has two behaviours.
+He will be switching between a simple idle behaviour
+that will see the boss simply catch his breath,
+and then he has a simple jumping attack behaviour,
+where he'll hop up and down, moving towards the player and trying to squash him.
+And then once he reaches the half health mark,
+he'll play a stage two intro animation
+in which his face transforms, revealing bloody red teeth and red gleaming horns.
+From there he'll either play a faster paced, more frantic idle animation,
+or a speedy, more dangerous jumping attack animation.
+Okay, finally he has a death animation for when he falls to zero health.
+Now before continuing with this tutorial,
+I highly recommend you first check out my videos on Unity's animator and state machine behaviours.
+Since we will be diving head first into the animator
+and the state machine behaviour world right now.
+So as you can see here, I have many rectangular boxes,
+each representing one of the boss's animations.
+The one highlighted in orange is the animation the boss will play by default.
+Currently his first idle animation is said to have the default animation.
+I want the intro one animation to be the default one.
+So I can simply right click on that intro one animation
+and choose set as layer default states.
+And there we go, that's the first thing the boss will play.
+Now once the boss has played his intro animation,
+he should either transition to his first idle animation
+or his first jumping attack animation.
+So I'll create two trigger parameters, one called idle, the other jump.
+I'll then right click on my intro one animation and choose make transition.
+And I'll simply make a transition going from the intro to the idle animation,
+adding a condition to this transition that the idle parameter must be triggered.
+So in other words, once we trigger the idle parameter via code,
+the character will go from his intro animation to the idle animation.
+I'll also make sure to leave has exit time checked with a value of one.
+This way 100% of the intro animation will play
+before transitioning to the idle animation.
+Then I'll type 0.1 for the transition duration
+so that the transition is fast but not completely snappy.
+I'll now make a similar transition going from the intro to the jump one animation.
+Except this time I'll only transition between those two animations
+if the jump parameter was triggered.
+And so now I'll randomly choose which two animations to play first.
+I can do so by adding a behavior to my intro animation.
+So I'll left click on it and choose and behavior,
+calling it the intro behavior.
+I'll then open that up inside of visual studio.
+So as seen in my previous video, we're greeted with a bunch of comments.
+I'll remove the forward slashes for these three functions
+as well as remove these comments here.
+I'll also get rid of these two commented functions.
+I won't be using these during this tutorial.
+Now quick recap, this onStateEnter act has the start function.
+In other words, it will get called when the animation first plays.
+This is like an update function that will get called every single frame
+as long as the intro animation is being played.
+And this onStateExit function will get called once
+when the boss stops playing his intro animation.
+So I'll simply make a private int variable called rand for random
+and inside of that onStateEnter function,
+I'll set that equal to a random number between 0 and 2.
+Remember that 2 is not included so rand will either be equal to 0 or 1.
+If it's equal to 0, then I'll simply type animator.setTrigger
+and in the parentheses type between quotation marks
+the exact name of one of the trigger parameters we made just a moment ago.
+For example, idle.
+If it's not equal to 0 though, so if it's equal to 1,
+then I'll simply play the jump animation instead.
+And there we go.
+That's how we'll get the boss character playing a random animation.
+Either his idle one or his jumping attack one.
+So I'll hit play, my boss will play his intro
+and then transition to his idle or jump.
+Awesome.
+Of course, we don't want him staying in his idle or jump state all the time,
+but to switch between those two animations every x seconds.
+So I'll make a transition going from his idle one to his jump one
+if the jump parameter was triggered
+and vice versa if the idle parameter was triggered.
+And I'll select my idle one animation
+and add a behavior to it called idleBehaviour.
+Here I'll make a public flow variable called timer
+and in my onStateUpdate function, I'll check whether timer is less or equal to 0.
+If it is, then I'll transition to the jump attack state
+by simply typing animator.setTrigger jump.
+If it isn't less or equal to 0,
+then I'll slowly decrease it using the famous minus equals time.deltaTime.
+Of course, you could make the timer value random.
+To do so, simply make a public flow variable called minTime
+and a public flow to maxTime.
+And then in the onStateEnter function,
+set timer equal to a random number between minTime and maxTime.
+Now note that if you have more than a jump attack state,
+you could randomly choose which animation state to transition to
+like was done for the intro animation,
+which would randomly transition to either idle or jump.
+Okay, back inside of Unity, I'll not forget to type out my min and max values
+and then I'll add a behavior to my jump1 animation called jumpBehaviour.
+Here I'll make the same timer as I did for the idle animation
+and then transition to its idle state.
+I'll also get this boss moving toward the player when in this jumping attack state.
+To do so, I'll simply grab a reference to my player's transform position
+and then move the boss character toward that position
+in the onStateUpdate function with a certain amount of speed
+that I'll simply set in the inspector.
+Back in Unity, I'll type out a value for the min and max time
+and then for speed.
+And now I can hit play, the boss will play his intro
+and then he'll randomly transition to his idle state.
+There he'll stand for a random small amount of seconds
+before jumping after the player.
+Then after a few moments, he'll transition back to his idle state.
+Great.
+So to recap, this idleBehaviour script is only working
+when the boss is playing his idle animation
+and this jumpBehaviour script is only working
+when the boss plays his jump attack animation.
+Okay, it's now time to shake things up
+by adding a stage2 to this boss character.
+So I'll make another trigger parameter called stage2
+and get my idle1 and jump1 animations
+transitioning to the intro2 animation
+when the stage2 parameter has been triggered.
+And I'll only trigger that stage2 parameter
+when the boss reaches only half of his initial health.
+So I'll head over into my boss script
+and make a private variable of type animator called anim
+and set that equal to the animator component
+attached to the boss character.
+And now I'll check with an if statement
+whether health is less or equal to 25,
+which in my case is half the boss's health.
+And if that's the case,
+then I'll type anim.setTrigger stage2.
+So you'll see that indeed when the boss reaches 25 health,
+he'll transition to his angry, more dangerous looking self.
+And now all I need to do is make a transition
+going from that intro2 animation
+to my idle2 animation
+if the idle parameter was triggered.
+And same thing for the jump2 animation
+if the jump parameter was triggered.
+I'll then simply add the intro behavior
+to that intro2 animation
+and the boss, once having played it,
+will randomly transition to his idle or jump2 animation.
+Of course, if you had more animations for stage2
+or animations with different names,
+then you would simply have to create new trigger parameters
+and also make a new behavior just for the intro2,
+which would get the boss randomly transitioning
+into those new states.
+Okay, with that said,
+I'll make the transitions going from idle to jump
+and from jump to idle.
+And adding the idle behavior to my idle2 state.
+And then of course adding the jump behavior
+to my jump2 state.
+And now our boss has really come to life,
+transforming himself when he's reached 25 health
+and playing a more vicious jump attack animation
+and a more frantic mad idle animation.
+All we now need to do is get this boss transitioning
+to his death state when he reaches zero health.
+So I'll make a last trigger parameter called death
+and make two transitions right here
+that will only work if the death parameter has been triggered.
+Then I can go inside of my actual boss script,
+check whether the boss has zero health or less
+and if so I'll play his death animation.
+It's as simple as that.
+And so testing this out,
+you'll indeed see that upon falling down to zero health,
+the boss will fall down dead and defeated.
+And that will mark the end of this
+how to make a boss battle tutorial.
+So to recap,
+you can easily make your boss character
+play intro animations,
+get him transitioning between random states
+and even give your villain multiple stages
+to increase difficulty
+with the use of the animator
+and state machine behaviors.
+So hopefully from now on,
+creating bosses will be an easier, funner task.
+With that said,
+thanks so much for watching.
+If you enjoyed and found this video helpful,
+then hitting the like and subscribe buttons
+would be so appreciated and encouraging.
+You can also consider supporting me
+and my content financially via Patreon,
+like these awesome people.
+Okay, stay tuned.
+See you very soon.
+Cheers.
